@@ -127,6 +127,19 @@ function useLantern(state, sounds) {
   showCaption(state, room.lanternOn ? 'You wind the lantern. It glows green over the glass eye.' : 'You let the lantern run down. It goes out.', 4);
 }
 
+// Two things that open nothing but answer the rest of the room: the chest repeats
+// the order the journal asks for, the net says what moths do about light.
+function examineChest(state, sounds) {
+  sounds.drawerSlides();
+  writeNote(state, 'chest', 'Specimen drawers: sorted by wingspan, smallest at the top.');
+  showCaption(state, 'Shallow drawers of pinned moths, hundreds, sorted by wingspan: the smallest at the top.', 6);
+}
+
+function examineNet(state, sounds) {
+  sounds.click();
+  showCaption(state, 'His net, the mesh torn. He stopped needing it: at night they came to the lamp by themselves.', 6);
+}
+
 function examineLatch(state, sounds) {
   state.closeUp = 'latch';
   sounds.click();
@@ -189,6 +202,8 @@ export function clickRoomSpot(state, spotId, x, y, sounds) {
       sounds.click();
     }
   } else if (spotId === 'cabinet') useSafe(state, sounds);
+  else if (spotId === 'chest') examineChest(state, sounds);
+  else if (spotId === 'net') examineNet(state, sounds);
   else if (spotId === 'lantern') useLantern(state, sounds);
   else if (spotId === 'latch') examineLatch(state, sounds);
   else if (spotId === 'door') useDoor(state, sounds);

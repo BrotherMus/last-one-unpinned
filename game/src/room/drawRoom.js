@@ -6,6 +6,26 @@ import { INK, VIEW, inkBox, inkCircle, hatchBox, softGlow, brassTag } from '../r
 import { SPOTS } from './roomLayout.js';
 import { drawLatchEye } from '../locks/mothLatch.js';
 
+const DOOR_WOOD = '#66412d';
+
+// Darkened corners pull the eye to the middle of the room, and keep it uneasy.
+function drawVignette(ctx) {
+  const top = VIEW.hudBottom;
+  const height = VIEW.roomBottom - top;
+  for (const [x0, x1] of [[0, 150], [VIEW.width, VIEW.width - 150]]) {
+    const edge = ctx.createLinearGradient(x0, 0, x1, 0);
+    edge.addColorStop(0, 'rgba(5,9,9,0.5)');
+    edge.addColorStop(1, 'rgba(5,9,9,0)');
+    ctx.fillStyle = edge;
+    ctx.fillRect(Math.min(x0, x1), top, 150, height);
+  }
+  const ceiling = ctx.createLinearGradient(0, top, 0, top + 70);
+  ceiling.addColorStop(0, 'rgba(5,9,9,0.45)');
+  ceiling.addColorStop(1, 'rgba(5,9,9,0)');
+  ctx.fillStyle = ceiling;
+  ctx.fillRect(0, top, VIEW.width, 70);
+}
+
 function drawWall(ctx) {
   ctx.fillStyle = INK.wall;
   ctx.fillRect(0, VIEW.hudBottom, VIEW.width, VIEW.floorY - VIEW.hudBottom);
@@ -127,12 +147,12 @@ function drawDoor(ctx, state) {
   // the door leaf, hinged on the right, narrowing as it swings in
   const leaf = d.w * (1 - 0.72 * open);
   const lx = d.x + d.w - leaf;
-  inkBox(ctx, lx, d.y, leaf, d.h, INK.wood, 4);
-  hatchBox(ctx, lx, d.y, leaf, d.h, 18, INK.woodDark, 0.6, 3);
+  inkBox(ctx, lx, d.y, leaf, d.h, DOOR_WOOD, 4);
+  hatchBox(ctx, lx, d.y, leaf, d.h, 18, INK.woodDark, 0.5, 3);
   const panelW = leaf - 44;
   if (panelW > 20) {
-    inkBox(ctx, lx + 22, d.y + 96, panelW, 110, INK.wood, 3);
-    inkBox(ctx, lx + 22, d.y + 226, panelW, 122, INK.wood, 3);
+    inkBox(ctx, lx + 22, d.y + 96, panelW, 110, DOOR_WOOD, 3);
+    inkBox(ctx, lx + 22, d.y + 226, panelW, 122, DOOR_WOOD, 3);
     hatchBox(ctx, lx + 22, d.y + 226, panelW, 122, 9, INK.night, 0.3, 1.5);
   }
   // iron straps with rivets where a handle should be
@@ -201,6 +221,7 @@ function drawLantern(ctx, state) {
 export function drawRoomShell(ctx, state) {
   drawWall(ctx);
   drawFloor(ctx);
+  drawVignette(ctx);
   drawWindow(ctx, state);
   drawDoor(ctx, state);
   drawLantern(ctx, state);

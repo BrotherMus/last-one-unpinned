@@ -14,10 +14,12 @@ export const SPOTS = {
   door: { x: 980, y: 150, w: 220, h: 370, name: 'The door out' },
   lantern: { x: 1046, y: 78, w: 88, h: 78, name: 'Crank lantern' },
   latch: { x: 1058, y: 166, w: 64, h: 62, name: 'Glass-eye latch' },
+  chest: { x: 34, y: 398, w: 182, h: 126, name: 'Specimen drawers' },
+  net: { x: 912, y: 286, w: 60, h: 238, name: 'Butterfly net' },
 };
 
 // Smaller things first, so the drawer wins over the desk it sits in.
-const HIT_ORDER = ['keypad', 'loupe', 'journal', 'lamp', 'drawer', 'lantern', 'latch', 'frames', 'window', 'cabinet', 'desk', 'door'];
+const HIT_ORDER = ['keypad', 'loupe', 'journal', 'lamp', 'drawer', 'lantern', 'latch', 'frames', 'net', 'chest', 'window', 'cabinet', 'desk', 'door'];
 
 export function isSpotActive(state, id) {
   if (id === 'loupe') return !state.everFound.includes('loupe');

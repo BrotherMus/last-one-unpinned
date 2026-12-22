@@ -31,6 +31,25 @@ function drawSpecimenSafe(ctx, state) {
   hatchBox(ctx, c.x, c.y, c.w, c.h, 16, INK.steelDark, 0.7, 3);
   inkBox(ctx, c.x - 8, c.y - 6, c.w + 16, 16, INK.steelDark, 3.5);
   inkBox(ctx, c.x - 6, c.y + c.h - 14, c.w + 12, 16, INK.steelDark, 3.5);
+  // a warning band and a maker's plate over the keypad column
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(c.x + 106, c.y + 24, 92, 14);
+  ctx.clip();
+  ctx.fillStyle = INK.sick;
+  ctx.fillRect(c.x + 106, c.y + 24, 92, 14);
+  ctx.strokeStyle = INK.night;
+  ctx.lineWidth = 6;
+  for (let stripe = -14; stripe < 100; stripe += 16) {
+    ctx.beginPath();
+    ctx.moveTo(c.x + 106 + stripe, c.y + 40);
+    ctx.lineTo(c.x + 120 + stripe, c.y + 22);
+    ctx.stroke();
+  }
+  ctx.restore();
+  inkBox(ctx, c.x + 106, c.y + 24, 92, 14, 'rgba(0,0,0,0)', 2.5);
+  inkBox(ctx, c.x + 108, c.y + 48, 88, 22, INK.brass, 2.5, INK.night, 3);
+  writeText(ctx, 'SPECIMENS', c.x + 152, c.y + 60, 12, INK.night, 'center');
   // the compartment behind the door
   const door = { x: c.x + 12, y: c.y + 24, w: 88, h: c.h - 52 };
   inkBox(ctx, door.x, door.y, door.w, door.h, INK.night, 3.5);
@@ -179,8 +198,79 @@ function drawLamp(ctx, state) {
   inkCircle(ctx, cx + 14, baseY - 14, 5, state.room.lampOn ? INK.sick : INK.blood, 2);
 }
 
+// A low chest of shallow drawers under the window: hundreds of moths, sorted.
+function drawSpecimenChest(ctx) {
+  const c = SPOTS.chest;
+  inkBox(ctx, c.x, c.y + 8, c.w, c.h - 8, INK.wood, 4);
+  hatchBox(ctx, c.x, c.y + 8, c.w, c.h - 8, 12, INK.woodDark, 0.55, 2.5);
+  inkBox(ctx, c.x - 8, c.y, c.w + 16, 12, INK.wood, 3.5);
+  for (let row = 0; row < 4; row += 1) {
+    const y = c.y + 18 + row * 26;
+    // drawers grow deeper toward the floor: smallest wingspans are kept at the top
+    inkBox(ctx, c.x + 10, y, c.w - 20, 21, INK.woodDark, 2.5);
+    inkBox(ctx, c.x + 24, y + 5, 46 + row * 12, 11, INK.bone, 1.5);
+    inkCircle(ctx, c.x + c.w - 30, y + 10, 4.5, INK.brass, 2);
+  }
+}
+
+// The collector's net, leaning in the corner by the door with its mesh torn.
+function drawButterflyNet(ctx) {
+  const n = SPOTS.net;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = INK.night;
+  ctx.lineWidth = 9;
+  ctx.beginPath();
+  ctx.moveTo(n.x + 46, n.y + n.h);
+  ctx.lineTo(n.x + 24, n.y + 62);
+  ctx.stroke();
+  ctx.strokeStyle = INK.wood;
+  ctx.lineWidth = 4.5;
+  ctx.stroke();
+  // hoop and hanging mesh
+  ctx.beginPath();
+  ctx.moveTo(n.x + 4, n.y + 40);
+  ctx.quadraticCurveTo(n.x + 10, n.y + 132, n.x + 30, n.y + 150);
+  ctx.quadraticCurveTo(n.x + 40, n.y + 110, n.x + 44, n.y + 40);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(234,223,194,0.2)';
+  ctx.fill();
+  ctx.strokeStyle = INK.boneDim;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  for (let i = 1; i < 5; i += 1) {
+    ctx.beginPath();
+    ctx.moveTo(n.x + 4 + i * 8, n.y + 40);
+    ctx.lineTo(n.x + 14 + i * 5, n.y + 132 - i * 4);
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.ellipse(n.x + 24, n.y + 38, 22, 9, -0.1, 0, Math.PI * 2);
+  ctx.strokeStyle = INK.night;
+  ctx.lineWidth = 6;
+  ctx.stroke();
+  ctx.strokeStyle = INK.brass;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.lineCap = 'butt';
+}
+
+// Soft shadows where the heavy furniture meets the floor.
+function drawFloorShadows(ctx) {
+  ctx.save();
+  ctx.fillStyle = 'rgba(5,9,9,0.42)';
+  for (const [x, y, rx, ry] of [[355, 546, 128, 11], [695, 544, 226, 12], [125, 528, 104, 9], [1090, 526, 132, 9]]) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
 // Furniture layer, drawn over the room shell and under the light.
 export function drawFurniture(ctx, state) {
+  drawFloorShadows(ctx);
+  drawSpecimenChest(ctx);
+  drawButterflyNet(ctx);
   drawSpecimenSafe(ctx, state);
   drawDesk(ctx, state);
   drawJournal(ctx);
