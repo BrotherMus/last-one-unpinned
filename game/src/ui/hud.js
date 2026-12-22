@@ -7,7 +7,7 @@ import { locksOpened, countLocksOpened, formatClock, TOTAL_LOCKS } from '../stat
 import { isHintReady, secondsUntilHint, STALL_SECONDS } from '../hints/stallHint.js';
 
 export const LOCK_NAMES = ['1 DIAL', '2 KEYPAD', '3 MOTH LATCH'];
-export const HINT_BUTTON = { x: 1090, y: 13, w: 176, h: 44 };
+export const HINT_BUTTON = { x: 1046, y: 13, w: 222, h: 44 };
 
 function drawPadlock(ctx, x, y, open) {
   ctx.lineWidth = 4;
@@ -39,7 +39,7 @@ export function drawHud(ctx, state) {
     x += width + 10;
   });
 
-  writeText(ctx, formatClock(state.playSeconds), 1068, 36, 24, INK.bone, 'right', 'Consolas, "Courier New", monospace');
+  writeText(ctx, formatClock(state.playSeconds), 1030, 36, 24, INK.bone, 'right', 'Consolas, "Courier New", monospace');
   drawHintButton(ctx, state);
 }
 
@@ -60,7 +60,7 @@ function drawHintButton(ctx, state) {
   ctx.strokeStyle = INK.sick;
   ctx.lineWidth = 4;
   ctx.stroke();
-  writeText(ctx, state.room.doorOpen ? 'no hint needed' : `hint if stalled ${Math.ceil(wait)}s`, b.x + 44, b.y + b.h / 2 + 1, 14, INK.boneDim, 'left');
+  writeText(ctx, state.room.doorOpen ? 'no hint needed' : `HINT if stalled ${Math.ceil(wait)}s`, b.x + 46, b.y + b.h / 2 + 1, 17, INK.bone, 'left');
 }
 
 export function isOnHintButton(x, y) {

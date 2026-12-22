@@ -16,6 +16,7 @@ export const LIGHTS = [
 ];
 
 export const LATCH_EYE = { x: 1090, y: 196, r: 17 };
+export const ONLY_LIGHT_LEFT_LINE = 'Lamp off, curtain drawn, lantern lit: she flies to the only light left.';
 const MOTH_SPEED = 230;
 const LATCH_DELAY = 1.3;
 
@@ -32,10 +33,10 @@ export function releaseMoth(state, x, y, sounds) {
   state.moth.x = x;
   state.moth.y = y;
   state.moth.restingAt = null;
+  state.moth.toldAbout = null;
   state.moth.trail = [];
   sounds.mothFlutter();
   noteProgress(state);
-  showCaption(state, 'You lift the lid. She climbs out, shakes once, and goes looking for light.', 6);
 }
 
 // Moves the moth toward whatever is brightest right now. Changing any light while she
@@ -59,6 +60,11 @@ export function flyMothTowardLight(state, dt, sounds) {
     return;
   }
   moth.landedAt = null;
+  if (moth.toldAbout !== light.id) {
+    // say where she is heading the moment the brightest light changes
+    moth.toldAbout = light.id;
+    showCaption(state, light.id === 'lantern' ? ONLY_LIGHT_LEFT_LINE : `She turns toward ${light.name}: the brightest light in the room.`, 6);
+  }
   const wobble = Math.sin(state.clock * 9) * 26;
   const arrived = stepMoth(moth, light.x, light.y + (Math.hypot(light.x - moth.x, light.y - moth.y) > 60 ? wobble : 0), dt, MOTH_SPEED);
   if (arrived) settleMothOn(state, light, sounds);

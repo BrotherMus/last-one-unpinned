@@ -6,6 +6,8 @@ import { createGameState, showCaption } from './state/gameState.js';
 import { dialCodeFromMoths } from './clues/pinnedMoths.js';
 import { keypadCodeFromFlightPath } from './clues/uvFlightPath.js';
 import { hintForCurrentStep } from './hints/stallHint.js';
+import { ONLY_LIGHT_LEFT_LINE } from './locks/mothLatch.js';
+import { DOOR_HAS_NO_HANDLE_LINE } from './interactions/useAndExamine.js';
 
 export const SHOT_NAMES = ['room', 'dial', 'moth', 'escaped'];
 
@@ -38,7 +40,8 @@ function stageRoomAfterTwoLocks(state) {
   state.keypad.solvedAt = 0;
   Object.assign(state.slide, { drawer: 1, cabinet: 1, lamp: 1 });
   find(state, ['loupe', 'bulb', 'page', 'jar', 'crank'], ['loupe', 'page', 'jar', 'crank']);
-  addNotes(state, ['journal', 'moths', 'page', 'dial', 'uv', 'keypad', 'latch-plate']);
+  // the order a player who reads the door plate first would have noted them in
+  addNotes(state, ['latch-plate', 'journal', 'moths', 'dial', 'page', 'uv', 'keypad']);
   state.playSeconds = 418;
   state.moves = 37;
 }
@@ -48,7 +51,8 @@ function stageRoom(state) {
   state.selectedItem = 'crank';
   state.pointer = { x: 1126, y: 132 };
   state.hover = 'lantern';
-  showCaption(state, 'Two locks open. The door has no handle, only a glass eye under a dead lantern.', 999);
+  // the line the door gives when clicked, just before the crank is picked up from the inventory
+  showCaption(state, DOOR_HAS_NO_HANDLE_LINE, 999);
 }
 
 function stageDial(state) {
@@ -78,7 +82,8 @@ function stageMoth(state) {
   state.playSeconds = 571;
   state.moves = 52;
   state.pointer = { x: 300, y: 600 };
-  showCaption(state, 'Lamp off, curtain drawn, lantern lit: she flies to the only light left.', 999);
+  state.moth.toldAbout = 'lantern';
+  showCaption(state, ONLY_LIGHT_LEFT_LINE, 999);
 }
 
 function stageEscaped(state) {

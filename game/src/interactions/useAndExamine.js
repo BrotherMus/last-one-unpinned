@@ -8,6 +8,8 @@ import { writeNote } from '../clues/notebook.js';
 import { pickUp, useUpItem, hasItem, ITEMS } from '../inventory/inventory.js';
 import { releaseMoth } from '../locks/mothLatch.js';
 
+export const DOOR_HAS_NO_HANDLE_LINE = 'No handle and no keyhole. Only a glass eye under the lantern, and a small brass plate.';
+
 function wrongItem(state, sounds, text) {
   sounds.click();
   showCaption(state, text, 5);
@@ -140,7 +142,7 @@ function useDoor(state, sounds) {
     sounds.doorOpens();
     return;
   }
-  wrongItem(state, sounds, 'No handle and no keyhole. Only a glass eye under the lantern, and a small brass plate.');
+  wrongItem(state, sounds, DOOR_HAS_NO_HANDLE_LINE);
 }
 
 // A click on one named part of the room. Returns nothing: the state is the answer.

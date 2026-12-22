@@ -10,16 +10,16 @@ export const ITEMS = {
   bulb: { name: 'VIOLET BULB', about: 'A bulb of violet glass. It fits an odd socket.' },
   page: { name: 'LEDGER PAGE', about: 'A torn page of the collector’s ledger. Click it to read.' },
   jar: { name: 'MOTH JAR', about: 'A killing jar he never finished using. The moth inside is alive.' },
-  crank: { name: 'LANTERN CRANK', about: 'A folding crank handle, cut to fit a hand lantern.' },
+  crank: { name: 'CRANK', about: 'A folding crank handle, cut to fit a hand lantern.' },
 };
 
 export const TOTAL_ITEMS = Object.keys(ITEMS).length;
-export const INVENTORY_BOX = { x: 12, y: 648, w: 612, h: 144 };
+export const INVENTORY_BOX = { x: 12, y: 648, w: 554, h: 144 };
 const SLOT_COUNT = 5;
 const FLY_SECONDS = 0.45;
 
 export function slotBox(index) {
-  return { x: INVENTORY_BOX.x + 12 + index * 118, y: INVENTORY_BOX.y + 36, w: 112, h: 100 };
+  return { x: INVENTORY_BOX.x + 12 + index * 107, y: INVENTORY_BOX.y + 38, w: 102, h: 98 };
 }
 
 export function hasItem(state, itemId) {
@@ -145,8 +145,8 @@ export function drawItemIcon(ctx, itemId, cx, cy, size) {
 export function drawInventory(ctx, state) {
   const box = INVENTORY_BOX;
   inkBox(ctx, box.x, box.y, box.w, box.h, INK.wainscot, 4, INK.brass, 8);
-  writeText(ctx, 'INVENTORY', box.x + 16, box.y + 19, 22, INK.bone, 'left');
-  writeText(ctx, `found ${state.everFound.length} of ${TOTAL_ITEMS}  ·  click an item, then the room`, box.x + 164, box.y + 20, 16, INK.sick, 'left');
+  writeText(ctx, 'INVENTORY', box.x + 16, box.y + 20, 24, INK.bone, 'left');
+  writeText(ctx, `found ${state.everFound.length} of ${TOTAL_ITEMS} · click item, then room`, box.x + 178, box.y + 21, 17, INK.sick, 'left');
   for (let i = 0; i < SLOT_COUNT; i += 1) {
     const b = slotBox(i);
     const itemId = state.inventory[i];
@@ -156,7 +156,7 @@ export function drawInventory(ctx, state) {
     if (!itemId || isStillFlying(state, itemId)) continue;
     if (!held) softGlow(ctx, b.x + b.w / 2, b.y + 40, 46, INK.bone, 0.12);
     drawItemIcon(ctx, itemId, b.x + b.w / 2, b.y + 40, 62);
-    writeText(ctx, ITEMS[itemId].name, b.x + b.w / 2, b.y + b.h - 13, 15, held ? INK.night : INK.bone, 'center');
+    writeText(ctx, ITEMS[itemId].name, b.x + b.w / 2, b.y + b.h - 13, 14, held ? INK.night : INK.bone, 'center');
   }
 }
 

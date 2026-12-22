@@ -122,10 +122,20 @@ export function drawDialCloseUp(ctx, state) {
 
 // The lock as it shows on the drawer front in the room: three small wheels.
 export function drawDialOnDrawer(ctx, state, cx, cy) {
-  inkBox(ctx, cx - 60, cy - 21, 120, 42, state.room.drawerOpen ? INK.sick : INK.brass, 3, INK.night, 8);
+  inkBox(ctx, cx - 78, cy - 25, 156, 50, state.room.drawerOpen ? INK.sick : INK.brass, 3.5, INK.night, 10);
   for (let ring = 0; ring < 3; ring += 1) {
-    const x = cx - 38 + ring * 38;
-    inkCircle(ctx, x, cy, 15, INK.woodDark, 2.5);
-    writeText(ctx, String(state.dial.digits[ring]), x, cy + 1, 19, INK.bone, 'center', FONT.display);
+    const x = cx - 50 + ring * 50;
+    inkCircle(ctx, x, cy, 20, INK.woodDark, 3);
+    // rim ticks, so each wheel reads as a dial even at a distance
+    ctx.strokeStyle = INK.brass;
+    ctx.lineWidth = 2;
+    for (let tick = 0; tick < 10; tick += 1) {
+      const turn = (tick * Math.PI * 2) / 10;
+      ctx.beginPath();
+      ctx.moveTo(x + Math.cos(turn) * 15, cy + Math.sin(turn) * 15);
+      ctx.lineTo(x + Math.cos(turn) * 19, cy + Math.sin(turn) * 19);
+      ctx.stroke();
+    }
+    writeText(ctx, String(state.dial.digits[ring]), x, cy + 1, 22, INK.bone, 'center', FONT.display);
   }
 }
