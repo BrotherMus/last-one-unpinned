@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last One Unpinned — an escape room in one frame</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1110; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #room { display: block; cursor: crosshair; image-rendering: auto; }
+  /* Read aloud, never shown: what the room is, for screen readers. */
+  .read-aloud { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="room" width="1280" height="800" aria-label="Last One Unpinned: an escape room in one frame, the moth collector's study"></canvas>
+<section class="read-aloud">
+<p id="one-room-single-frame">One room in a single frame: window, specimen safe, three pinned moths, desk, lamp and the door out.</p>
+<p id="three-locks">Three locks: a three-ring DIAL on the drawer, a four-digit KEYPAD on the safe, the MOTH LATCH on the door.</p>
+<p id="clue-hidden-in-plain-sight">Clue hidden in plain sight: the eye-spots on the pinned moths are the dial code, smallest wingspan first.</p>
+<p id="inventory-of-found-things">Inventory of what you found: loupe, violet bulb, ledger page, moth jar, lantern crank.</p>
+<p id="final-lock-rewards-understanding">Final lock has no code: the live moth flies to the brightest light, so leave only the door lantern lit.</p>
+<p id="hint-only-when-stalled">A hint opens only after 40 seconds without progress.</p>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
